@@ -13,12 +13,12 @@ int main()
     cout << "Enter a credit card number: ";
     cin >> CardNumber;
 
-    result = sumEvenNum(CardNumber) + sumOddNum(CardNumber);
+    result = sumEvenNum(CardNumber) + sumOddNum(CardNumber); //Adding the even number sum and the odd number sum because idk
 
-    if (result % 10 == 0)
-        cout << "The Credit Card Number is valid";
+    if (result % 10 == 0) //if the result is divisible by 10 then it is a valid CC number
+        cout << "The Credit Card Number " << CardNumber << " is valid";
     else
-        cout << "The Credit Card Number is not valid";
+        cout << "The Credit Card Number " << CardNumber << " is not valid";
 
     return 0;
 }
@@ -34,7 +34,8 @@ int sumEvenNum (const string CardNumber)
     int sum = 0;
     for (int i = CardNumber.size() - 2; i >= 0; i -= 2)//we only want the even numbers
     {
-        sum += getNum((CardNumber[i] - '0') * 2);
+        sum += getNum((CardNumber[i] - '0') * 2); //adds it and only allows 9numbers because '0' has an ASCII value of 48
+        //so when you subtract 48 from 57 you get 9
     }
     return sum;
 }
@@ -42,9 +43,9 @@ int sumEvenNum (const string CardNumber)
 int sumOddNum (const string CardNumber)
 {
     int sum = 0;
-    for (int i = CardNumber.size() - 1; i >= 0; i -= 2)//we only want the even numbers
+    for (int i = CardNumber.size() - 1; i >= 0; i -= 2)//we only want the odd numbers
     {
-        sum += (CardNumber[i] - '0');
+        sum += (CardNumber[i] - '0'); //No need to double the value here
     }
     return sum;
 }
